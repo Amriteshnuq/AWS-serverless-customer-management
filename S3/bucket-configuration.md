@@ -9,7 +9,7 @@
 | Region | ap-south-1 |
 | Purpose | Customer CSV uploads |
 | Public Access | Blocked Enable |
-| Encryption | Enable |
+| Encryption | SSE |
 | Versioning | Enable |
 
 ## Bucket 2: Report Bucket
@@ -20,7 +20,7 @@
 | Region | ap-south-1 |
 | Purpose | Generated reports |
 | Public Access | Blocked Enable |
-| Encryption | Enable |
+| Encryption | SSE |
 | Versioning | Enable |
 
 ## Source Bucket Event Notification
