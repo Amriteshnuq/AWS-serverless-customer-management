@@ -13,7 +13,7 @@ In this project, S3 is used for customer CSV uploads and generated report storag
 | Bucket | Purpose |
 |---|---|
 | smart-customer-files-unique | Customer CSV file uploads |
-| TODO: Actual report bucket name | Generated report storage |
+| customer-report-generator-unique | Generated report storage |
 
 ## Source Bucket Workflow
 
