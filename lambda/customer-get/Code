@@ -1,0 +1,27 @@
+
+import boto3
+import json
+import os
+
+table = boto3.resource("dynamodb").Table(
+    os.environ["TABLE_NAME"]
+)
+
+def lambda_handler(event, context):
+
+    params = event.get("pathParameters") or {}
+    customer_id = params.get("customer_id")
+
+    if customer_id:
+        result = table.get_item(
+            Key={"customer_id": str(customer_id)}
+        )
+        data = result.get("Item")
+    else:
+        data = table.scan().get("Items", [])
+
+    return {
+        "statusCode": 200,
+        "headers": {"Content-Type": "application/json"},
+        "body": json.dumps(data)
+    }
