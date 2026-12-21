@@ -38,7 +38,7 @@ Document the actual environment variable names used by each function.
 Examples:
 
 - TABLE_NAME
-- arn:aws:sns:ap-south-1:174683182145:Customer-Notifications
+- arn:aws:sns:ap-south-1:xxxxxxxxxxx:Customer-Notifications
 Never publish secret values.
 
 ## Monitoring
