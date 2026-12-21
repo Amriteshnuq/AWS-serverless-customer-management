@@ -30,7 +30,7 @@ CODE:
       "Action": [
         "sqs:SendMessage"
       ],
-      "Resource": "YOUR_SQS_QUEUE_ARN"
+      "Resource": "arn:aws:sqs:ap-south-1:174683182145:Customer-Processing-Queue"
     }
   ]
 }
@@ -43,30 +43,111 @@ Permissions to evaluate:
 - Delete processed messages.
 - Write customer records to DynamoDB.
 - Write CloudWatch Logs.
+CODE:
+
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "sns:Publish"
+      ],
+      "Resource": "arn:aws:sqs:ap-south-1:174683182145:Customer-Processing-Queue"
+    }
+  ]
+}
+
 
 ### 3. Customer-GET-Role
 
 Permissions to evaluate:
 - Read customer records from DynamoDB.
 - Write CloudWatch Logs.
+CODE:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Scan",
+        "dynamodb:Query"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    }
+  ]
+}
+
 
 ### 4. Customer-POST-Role
 
 Permissions to evaluate:
 - Insert customer records into DynamoDB.
 - Write CloudWatch Logs.
+CODE:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    }
+  ]
+}
+
 
 ### 5. Customer-PUT-Role
 
 Permissions to evaluate:
 - Update customer records in DynamoDB.
 - Write CloudWatch Logs.
+CODE:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    }
+  ]
+}
+
 
 ### 6. Customer-DELETE-Role
 
 Permissions to evaluate:
 - Delete customer records from DynamoDB.
 - Write CloudWatch Logs.
+CODE:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DeleteItem"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    }
+  ]
+}
+
 
 ### 7. Customer-Report-Generator Role
 
@@ -75,6 +156,28 @@ Permissions to evaluate:
 - Upload generated reports to S3.
 - Publish SNS notifications if implemented.
 - Write CloudWatch Logs.
+CODE:
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:Scan",
+        "dynamodb:DescribeTable"
+      ],
+      "Resource": "arn:aws:dynamodb:ap-south-1:174683182145:table/CustomerRecords"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::customer-report-generator-unique/*"
+    }
+  ]
+}
+
 
 ## Verification
 
