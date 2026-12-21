@@ -1,0 +1,52 @@
+
+import json
+import boto3
+import os
+
+dynamodb = boto3.resource("dynamodb")
+table = dynamodb.Table(os.environ["TABLE_NAME"])
+
+
+def lambda_handler(event, context):
+
+    try:
+        params = event.get("pathParameters") or {}
+        customer_id = params.get("customer_id")
+
+        if not customer_id:
+            return {
+                "statusCode": 400,
+                "body": json.dumps({
+                    "message": "customer_id is required"
+                })
+            }
+
+        response = table.delete_item(
+            Key={
+                "customer_id": str(customer_id)
+            },
+            ConditionExpression="attribute_exists(customer_id)",
+            ReturnValues="ALL_OLD"
+        )
+
+        return {
+            "statusCode": 200,
+            "headers": {
+                "Content-Type": "application/json"
+            },
+            "body": json.dumps({
+                "message": "Customer deleted successfully",
+                "deleted_customer": response.get("Attributes", {})
+            })
+        }
+
+    except Exception as e:
+        print("ERROR:", str(e))
+
+        return {
+            "statusCode": 500,
+            "body": json.dumps({
+                "message": "Delete failed",
+                "error": str(e)
+            })
+        }
