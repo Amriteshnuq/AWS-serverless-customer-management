@@ -13,7 +13,8 @@ Permissions to evaluate:
 - Read customer CSV files from S3.
 - Send validated records to SQS.
 - Write CloudWatch Logs.
-- CODE
+
+CODE:
 - {
   "Version": "2012-10-17",
   "Statement": [
@@ -33,7 +34,6 @@ Permissions to evaluate:
     }
   ]
 }
-
 
 
 ### 2. Customer-Processor-Role
